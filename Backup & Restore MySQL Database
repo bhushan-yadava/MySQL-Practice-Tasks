@@ -1,0 +1,5 @@
+###Backup Command
+mysqldump -u your_user -p company > company_backup.sql
+
+###Restore Command
+mysql -u your_user -p company < company_backup.sql
