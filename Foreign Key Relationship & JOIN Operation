@@ -1,0 +1,20 @@
+Create Tables with Foreign Key
+CREATE TABLE departments (
+    dept_id INT AUTO_INCREMENT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+INSERT INTO departments (dept_name) VALUES
+('HR'), ('Engineering'), ('Finance'), ('Marketing');
+
+ALTER TABLE employees DROP COLUMN department;
+ALTER TABLE employees ADD dept_id INT;
+
+ALTER TABLE employees
+ADD CONSTRAINT fk_dept
+FOREIGN KEY (dept_id) REFERENCES departments(dept_id);
+
+UPDATE employees SET dept_id = 1 WHERE name = 'Alice Johnson';
+UPDATE employees SET dept_id = 2 WHERE name IN ('Bob Smith', 'David Brown');
+UPDATE employees SET dept_id = 3 WHERE name = 'Carol Davis';
+UPDATE employees SET dept_id = 4 WHERE name = 'Eve Wilson';
