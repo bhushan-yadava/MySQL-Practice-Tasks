@@ -1,0 +1,13 @@
+###Retrieve all records:
+
+SELECT * FROM employees;
+
+
+###Retrieve employees in Engineering:
+
+SELECT * FROM employees WHERE department = 'Engineering';
+
+
+###Update salary of Bob Smith:
+
+UPDATE employees SET salary = 75000.00 WHERE name = 'Bob Smith';
